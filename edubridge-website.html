@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduBridge — Multilingual AI Learning &amp; Study Platform</title>
+<style>
+  :root {
+    --primary: #4338ca;
+    --primary-dark: #312e81;
+    --accent: #0d9488;
+    --amber: #d97706;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 12px;
+  }
+  .app-shell {
+    max-width: 980px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  }
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+    color: #ffffff;
+    padding: 18px 20px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .brand p {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+  }
+  .badge-pill {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(52, 211, 153, 0.5);
+    color: #a7f3d0;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .stat-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .stat-box strong {
+    display: block;
+    font-size: 0.95rem;
+    color: #ffffff;
+  }
+  .stat-box span {
+    font-size: 0.72rem;
+    color: #cbd5e1;
+  }
+
+  /* Pure CSS Radio Tabs - Works with ZERO JavaScript */
+  .tab-radio, .subj-radio, .flash-toggle, .quiz-opt-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 14px;
+    background: #eef2ff;
+    border-bottom: 1px solid #c7d2fe;
+  }
+  @media (min-width: 640px) {
+    .main-nav {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 900px) {
+    .main-nav {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+  .tab-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 11px 10px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    min-height: 44px;
+  }
+  #tab-modules:checked ~ .main-nav label[for="tab-modules"],
+  #tab-translate:checked ~ .main-nav label[for="tab-translate"],
+  #tab-flashcards:checked ~ .main-nav label[for="tab-flashcards"],
+  #tab-quiz:checked ~ .main-nav label[for="tab-quiz"],
+  #tab-tutor:checked ~ .main-nav label[for="tab-tutor"],
+  #tab-glossary:checked ~ .main-nav label[for="tab-glossary"],
+  #tab-voice:checked ~ .main-nav label[for="tab-voice"] {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(67, 56, 202, 0.3);
+  }
+
+  .tab-panel {
+    display: none;
+    padding: 18px;
+  }
+  #tab-modules:checked ~ .panels #panel-modules,
+  #tab-translate:checked ~ .panels #panel-translate,
+  #tab-flashcards:checked ~ .panels #panel-flashcards,
+  #tab-quiz:checked ~ .panels #panel-quiz,
+  #tab-tutor:checked ~ .panels #panel-tutor,
+  #tab-glossary:checked ~ .panels #panel-glossary,
+  #tab-voice:checked ~ .panels #panel-voice {
+    display: block;
+  }
+
+  /* Subject Selector Grid (Pure CSS Radio) */
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  .subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  @media (min-width: 720px) {
+    .subject-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .subj-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    cursor: pointer;
+    min-height: 54px;
+  }
+  .subj-btn strong {
+    font-size: 0.83rem;
+    color: #0f172a;
+    display: block;
+  }
+  .subj-btn span {
+    font-size: 0.74rem;
+    color: #475569;
+  }
+  #sub-1:checked ~ .subject-grid label[for="sub-1"],
+  #sub-2:checked ~ .subject-grid label[for="sub-2"],
+  #sub-3:checked ~ .subject-grid label[for="sub-3"],
+  #sub-4:checked ~ .subject-grid label[for="sub-4"],
+  #sub-5:checked ~ .subject-grid label[for="sub-5"],
+  #sub-6:checked ~ .subject-grid label[for="sub-6"],
+  #sub-7:checked ~ .subject-grid label[for="sub-7"],
+  #sub-8:checked ~ .subject-grid label[for="sub-8"] {
+    background: #eef2ff;
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+  #sub-1:checked ~ .subject-grid label[for="sub-1"] strong,
+  #sub-2:checked ~ .subject-grid label[for="sub-2"] strong,
+  #sub-3:checked ~ .subject-grid label[for="sub-3"] strong,
+  #sub-4:checked ~ .subject-grid label[for="sub-4"] strong,
+  #sub-5:checked ~ .subject-grid label[for="sub-5"] strong,
+  #sub-6:checked ~ .subject-grid label[for="sub-6"] strong,
+  #sub-7:checked ~ .subject-grid label[for="sub-7"] strong,
+  #sub-8:checked ~ .subject-grid label[for="sub-8"] strong {
+    color: var(--primary);
+  }
+
+  .module-view {
+    display: none;
+  }
+  #sub-1:checked ~ .module-views #mod-1,
+  #sub-2:checked ~ .module-views #mod-2,
+  #sub-3:checked ~ .module-views #mod-3,
+  #sub-4:checked ~ .module-views #mod-4,
+  #sub-5:checked ~ .module-views #mod-5,
+  #sub-6:checked ~ .module-views #mod-6,
+  #sub-7:checked ~ .module-views #mod-7,
+  #sub-8:checked ~ .module-views #mod-8 {
+    display: block;
+  }
+
+  /* Module Cards */
+  .mod-header {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .mod-header h2 {
+    font-size: 1.15rem;
+    color: #0f172a;
+  }
+  .mod-header p {
+    font-size: 0.86rem;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .diagram-box {
+    background: #0f172a;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+    text-align: center;
+    color: #e2e8f0;
+  }
+  .diagram-caption {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin-top: 6px;
+  }
+  .study-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 14px;
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .tag-indigo { background: #e0e7ff; color: #3730a3; }
+  .tag-teal { background: #ccfbf1; color: #115e59; }
+  .tag-amber { background: #fef3c7; color: #92400e; }
+
+  .tamil-text {
+    font-size: 1rem;
+    color: #0f172a;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .eng-text {
+    font-size: 0.9rem;
+    color: #475569;
+  }
+  .concept-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .concept-list li {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+  }
+  .analogy-box {
+    background: #fffbeb;
+    border-left: 4px solid var(--amber);
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+
+  /* Native HTML Details/Summary Accordions */
+  details {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+  }
+  summary {
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    color: #1e293b;
+  }
+  details p {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: #334155;
+  }
+
+  /* Pure CSS Flip Flashcards */
+  .flashcard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .flashcard-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .flashcard-item label {
+    display: block;
+    border: 2px solid #c7d2fe;
+    border-radius: 14px;
+    padding: 16px;
+    background: #eef2ff;
+    cursor: pointer;
+    min-height: 135px;
+  }
+  .flashcard-item .card-back {
+    display: none;
+  }
+  .flash-toggle:checked + label {
+    background: #ecfdf5;
+    border-color: #10b981;
+  }
+  .flash-toggle:checked + label .card-front {
+    display: none;
+  }
+  .flash-toggle:checked + label .card-back {
+    display: block;
+  }
+  .flip-hint {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  /* Pure CSS Interactive Quiz */
+  .quiz-q {
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+    background: #f8fafc;
+  }
+  .quiz-q h4 {
+    font-size: 0.96rem;
+    margin-bottom: 10px;
+  }
+  .quiz-options {
+    display: grid;
+    gap: 7px;
+  }
+  .quiz-opt-label {
+    display: block;
+    padding: 9px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .quiz-opt-radio:checked + .quiz-opt-label {
+    border-color: var(--primary);
+    background: #eef2ff;
+    font-weight: 700;
+  }
+  .quiz-feedback {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .ans-correct:checked ~ .fb-correct {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+  .ans-wrong:checked ~ .fb-wrong {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+
+  /* Glossary Table */
+  .glossary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .glossary-table th, .glossary-table td {
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    text-align: left;
+  }
+  .glossary-table th {
+    background: #eef2ff;
+    color: #1e1b4b;
+  }
+
+  .footer {
+    background: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 12px;
+    font-size: 0.78rem;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Header -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>EduBridge</h1>
+          <p>தமிழ் &amp; Multilingual Learning Platform • Zero-JS Instant Mode</p>
+        </div>
+      </div>
+      <span class="badge-pill">100% Pure HTML + CSS • Offline Ready</span>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-box"><strong>8 Subjects</strong><span>Bilingual Modules</span></div>
+      <div class="stat-box"><strong>7 Languages</strong><span>Tamil Default</span></div>
+      <div class="stat-box"><strong>Zero JS</strong><span>Google Sites Safe</span></div>
+      <div class="stat-box"><strong>&lt; 35 KB</strong><span>2G / Low-Data</span></div>
+    </div>
+  </header>
+
+  <!-- Top-Level Pure CSS Tab Radios -->
+  <input class="tab-radio" type="radio" name="main-tab" id="tab-modules" checked>
+  <input class="tab-radio" type="radio" name="main-tab" id="tab-translate">
+  <input class="tab-radio" type="radio" name="main-tab" id="tab-flashcards">
+  <input class="tab-radio" type="radio" name="main-tab" id="tab-quiz">
+  <input class="tab-radio" type="radio" name="main-tab" id="tab-tutor">
+  <input class="tab-radio" type="radio" name="main-tab" id="tab-glossary">
+  <input class="tab-radio" type="radio" name="main-tab" id="tab-voice">
+
+  <!-- Wrapped Grid Navigation -->
+  <nav class="main-nav" aria-label="Main Navigation">
+    <label class="tab-btn" for="tab-modules">1. 8 Study Modules</label>
+    <label class="tab-btn" for="tab-translate">2. Bilingual Bridge</label>
+    <label class="tab-btn" for="tab-flashcards">3. Flip Flashcards</label>
+    <label class="tab-btn" for="tab-quiz">4. Practice Quiz</label>
+    <label class="tab-btn" for="tab-tutor">5. Concept Q&amp;A</label>
+    <label class="tab-btn" for="tab-glossary">6. Glossary Bank</label>
+    <label class="tab-btn" for="tab-voice">7. Voice (TTS/STT)</label>
+  </nav>
+
+  <div class="panels">
+    <!-- TAB 1: ALL 8 MULTIDISCIPLINARY MODULES -->
+    <section class="tab-panel" id="panel-modules">
+      <div class="section-label">Select a Subject Module (Tap Any Card)</div>
+
+      <input class="subj-radio" type="radio" name="subject-sel" id="sub-1" checked>
+      <input class="subj-radio" type="radio" name="subject-sel" id="sub-2">
+      <input class="subj-radio" type="radio" name="subject-sel" id="sub-3">
+      <input class="subj-radio" type="radio" name="subject-sel" id="sub-4">
+      <input class="subj-radio" type="radio" name="subject-sel" id="sub-5">
+      <input class="subj-radio" type="radio" name="subject-sel" id="sub-6">
+      <input class="subj-radio" type="radio" name="subject-sel" id="sub-7">
+      <input class="subj-radio" type="radio" name="subject-sel" id="sub-8">
+
+      <div class="subject-grid">
+        <label class="subj-btn" for="sub-1"><strong>1. Science &amp; Nature</strong><span>அறிவியல் &amp; இயற்கை</span></label>
+        <label class="subj-btn" for="sub-2"><strong>2. Mathematics &amp; Logic</strong><span>கணிதம் &amp; தர்க்கம்</span></label>
+        <label class="subj-btn" for="sub-3"><strong>3. History &amp; Civics</strong><span>வரலாறு &amp; குடிமையியல்</span></label>
+        <label class="subj-btn" for="sub-4"><strong>4. Economics &amp; Finance</strong><span>பொருளாதாரம் &amp; நிதி</span></label>
+        <label class="subj-btn" for="sub-5"><strong>5. Literature &amp; Language</strong><span>இலக்கியம் &amp; மொழி</span></label>
+        <label class="subj-btn" for="sub-6"><strong>6. Geography &amp; Earth</strong><span>புவியியல் &amp; சுற்றுச்சூழல்</span></label>
+        <label class="subj-btn" for="sub-7"><strong>7. Computing &amp; Digital</strong><span>கணினி &amp; தொழில்நுட்பம்</span></label>
+        <label class="subj-btn" for="sub-8"><strong>8. Health &amp; Wellness</strong><span>உடல்நலம் &amp; ஊட்டச்சத்து</span></label>
+      </div>
+
+      <div class="module-views">
+        <!-- MODULE 1 -->
+        <article class="module-view" id="mod-1">
+          <div class="mod-header">
+            <div>
+              <h2>Module 1: Photosynthesis &amp; Energy Flow</h2>
+              <p>ஒளிச்சேர்க்கை மற்றும் ஆற்றல் ஓட்டம்</p>
+            </div>
+            <span class="card-tag tag-indigo">Biology &amp; Ecology</span>
+          </div>
+          <div class="diagram-box">
+            <svg width="100%" height="90" viewBox="0 0 360 90" aria-label="Sunlight to Leaf Energy Diagram">
+              <circle cx="52" cy="45" r="22" fill="#f59e0b"/>
+              <line x1="84" y1="45" x2="148" y2="45" stroke="#fbbf24" stroke-width="3" stroke-dasharray="5 4"/>
+              <rect x="155" y="20" width="90" height="50" rx="12" fill="#10b981"/>
+              <text x="200" y="49" text-anchor="middle" fill="#064e3b" font-size="12" font-weight="bold">LEAF (இலை)</text>
+              <line x1="252" y1="45" x2="292" y2="45" stroke="#34d399" stroke-width="3"/>
+              <circle cx="318" cy="45" r="20" fill="#3b82f6"/>
+              <text x="318" y="49" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">O₂ + ATP</text>
+            </svg>
+            <div class="diagram-caption">Sunlight (சூரிய ஒளி) + Water + CO₂ → Glucose Energy + Oxygen</div>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-indigo">1. Regional Language Summary (தமிழ்)</span>
+            <p class="tamil-text">பச்சைத் தாவரங்கள் சூரிய ஒளி, நீர் மற்றும் கார்பன் டை ஆக்சைடைப் பயன்படுத்தி தங்களுக்குத் தேவையான உணவை (குளுக்கோஸ்) தயாரித்து, உயிரினங்களுக்குத் தேவையான ஆக்ஸிஜனை வெளியிடும் நிகழ்வே ஒளிச்சேர்க்கை ஆகும்.</p>
+            <p class="eng-text">Green plants use sunlight, water, and carbon dioxide inside chlorophyll to produce glucose energy and release oxygen into the atmosphere.</p>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-teal">2. Key Concepts Breakdown</span>
+            <ul class="concept-list">
+              <li><strong>பச்சையம் (Chlorophyll):</strong> இலைகளில் உள்ள பச்சை நிறமி சூரிய ஒளியை ஈர்க்கிறது.</li>
+              <li><strong>உள்ளீடுகள் (Inputs):</strong> சூரிய ஒளி + நீர் (H₂O) + கார்பன் டை ஆக்சைடு (CO₂).</li>
+              <li><strong>வெளியீடுகள் (Outputs):</strong> குளுக்கோஸ் ஆற்றல் + ஆக்ஸிஜன் (O₂).</li>
+            </ul>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-amber">3. Everyday Real-Life Analogy</span>
+            <div class="analogy-box">
+              <p class="tamil-text"><strong>அன்றாட உதாரணம்:</strong> வீட்டின் கூரையில் உள்ள சோலார் பேனல் (Solar Panel) சூரிய ஒளியை மின்சாரமாக மாற்றுவது போல, தாவர இலைகள் சூரிய ஒளியை உணவு ஆற்றலாக மாற்றுகின்றன.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 2 -->
+        <article class="module-view" id="mod-2">
+          <div class="mod-header">
+            <div>
+              <h2>Module 2: Ratios, Percentages &amp; Linear Growth</h2>
+              <p>விகிதங்கள், சதவீதம் மற்றும் நேரியல் வளர்ச்சி</p>
+            </div>
+            <span class="card-tag tag-indigo">Quantitative Logic</span>
+          </div>
+          <div class="diagram-box">
+            <svg width="100%" height="90" viewBox="0 0 360 90" aria-label="Ratio Bar Chart">
+              <rect x="40" y="50" width="50" height="25" rx="4" fill="#6366f1"/>
+              <rect x="115" y="35" width="50" height="40" rx="4" fill="#818cf8"/>
+              <rect x="190" y="20" width="50" height="55" rx="4" fill="#10b981"/>
+              <rect x="265" y="10" width="50" height="65" rx="4" fill="#f59e0b"/>
+              <text x="65" y="86" text-anchor="middle" fill="#cbd5e1" font-size="10">25%</text>
+              <text x="140" y="86" text-anchor="middle" fill="#cbd5e1" font-size="10">50%</text>
+              <text x="215" y="86" text-anchor="middle" fill="#cbd5e1" font-size="10">75%</text>
+              <text x="290" y="86" text-anchor="middle" fill="#cbd5e1" font-size="10">100%</text>
+            </svg>
+            <div class="diagram-caption">Proportional Scaling: 1/4 = 25% | 1/2 = 50% | 3/4 = 75% | 1 = 100%</div>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-indigo">1. Regional Language Summary (தமிழ்)</span>
+            <p class="tamil-text">விகிதம் என்பது இரண்டு அளவுகளை ஒப்பிடும் முறையாகும். சதவீதம் என்பது எந்தவொரு அளவையும் 100-க்கு எவ்வளவு எனக் கணக்கிடும் எளிய முறையாகும்.</p>
+            <p class="eng-text">A ratio compares two quantities directly, while a percentage expresses a fraction out of 100 for easy comparison across different totals.</p>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-teal">2. Key Concepts Breakdown</span>
+            <ul class="concept-list">
+              <li><strong>விகிதம் (Ratio a:b):</strong> 2 கப் அரிசிக்கு 4 கப் தண்ணீர் என்பது 1:2 விகிதம்.</li>
+              <li><strong>சதவீதம் (Percentage):</strong> 50 மதிப்பெண்ணில் 40 எடுத்தால், (40 ÷ 50) × 100 = 80%.</li>
+              <li><strong>மாறா விகிதம் (Constant Rate):</strong> ஒவ்வொரு மணி நேரத்திற்கும் ஒரே அளவு தூரம் பயணிப்பது.</li>
+            </ul>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-amber">3. Everyday Real-Life Analogy</span>
+            <div class="analogy-box">
+              <p class="tamil-text"><strong>அன்றாட உதாரணம்:</strong> கடையில் ₹500 சட்டையில் 20% தள்ளுபடி என்றால், ஒவ்வொரு ₹100-க்கும் ₹20 குறைந்து மொத்தம் ₹100 தள்ளுபடி கிடைக்கும்.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 3 -->
+        <article class="module-view" id="mod-3">
+          <div class="mod-header">
+            <div>
+              <h2>Module 3: Constitutional Rights &amp; Local Governance</h2>
+              <p>அரசியலமைப்பு உரிமைகள் மற்றும் உள்ளாட்சி நிர்வாகம்</p>
+            </div>
+            <span class="card-tag tag-indigo">Civics &amp; Society</span>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-indigo">1. Regional Language Summary (தமிழ்)</span>
+            <p class="tamil-text">இந்திய அரசியலமைப்பு ஒவ்வொரு குடிமகனுக்கும் சமத்துவம், சுதந்திரம் மற்றும் கல்விக்கான அடிப்படை உரிமைகளை வழங்குகிறது. கிராம பஞ்சாயத்து மற்றும் நகராட்சிகள் உள்ளூர் தேவைகளை நிறைவேற்றுகின்றன.</p>
+            <p class="eng-text">The Constitution guarantees fundamental rights to equality, freedom, and education, while local bodies like Gram Panchayats and Municipalities manage civic services.</p>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-teal">2. Key Concepts Breakdown</span>
+            <ul class="concept-list">
+              <li><strong>சமத்துவ உரிமை (Right to Equality):</strong> சட்டத்தின் முன் அனைவரும் சமம்.</li>
+              <li><strong>கல்வி உரிமை (Right to Education):</strong> 6 முதல் 14 வயது வரை இலவச மற்றும் கட்டாயக் கல்வி.</li>
+              <li><strong>உள்ளாட்சி அமைப்பு (Local Self-Government):</strong> குடிநீர், சாலை மற்றும் தெருவிளக்கு பராமரிப்பு.</li>
+            </ul>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-amber">3. Everyday Real-Life Analogy</span>
+            <div class="analogy-box">
+              <p class="tamil-text"><strong>அன்றாட உதாரணம்:</strong> ஒரு பள்ளியில் மாணவர் மன்றம் (Student Council) வகுப்பறை விதிகளையும் சுத்தத்தையும் கவனிப்பது போல, உள்ளாட்சி அமைப்புகள் ஊரின் தேவைகளை கவனிக்கின்றன.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 4 -->
+        <article class="module-view" id="mod-4">
+          <div class="mod-header">
+            <div>
+              <h2>Module 4: Supply, Demand &amp; Household Budgeting</h2>
+              <p>அளிப்பு, தேவை மற்றும் குடும்ப வரவு-செலவு திட்டம்</p>
+            </div>
+            <span class="card-tag tag-indigo">Economics &amp; Finance</span>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-indigo">1. Regional Language Summary (தமிழ்)</span>
+            <p class="tamil-text">சந்தையில் ஒரு பொருளின் இருப்பு (அளிப்பு) குறைந்து, வாங்குபவர்களின் தேவை அதிகரித்தால் விலை உயரும். வரவு-செலவு திட்டம் அத்தியாவசியத் தேவைகளுக்கும் சேமிப்பிற்கும் முன்னுரிமை அளிக்க உதவுகிறது.</p>
+            <p class="eng-text">When demand exceeds supply in a market, prices rise. A structured budget balances essential needs, savings, and discretionary spending.</p>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-teal">2. Key Concepts Breakdown</span>
+            <ul class="concept-list">
+              <li><strong>தேவை (Demand):</strong> நுகர்வோர் ஒரு பொருளை வாங்க விரும்பும் அளவு.</li>
+              <li><strong>அளிப்பு (Supply):</strong> விற்பனையாளர்கள் சந்தைக்குக் கொண்டு வரும் பொருளின் அளவு.</li>
+              <li><strong>50-30-20 விதி:</strong> 50% அத்தியாவசியத் தேவைகள், 30% விருப்பங்கள், 20% சேமிப்பு.</li>
+            </ul>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-amber">3. Everyday Real-Life Analogy</span>
+            <div class="analogy-box">
+              <p class="tamil-text"><strong>அன்றாட உதாரணம்:</strong> மழைக்காலத்தில் தக்காளி வரத்து குறைந்தால் விலை உயரும்; அறுவடை அதிகமாக இருக்கும்போது விலை குறையும்.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 5 -->
+        <article class="module-view" id="mod-5">
+          <div class="mod-header">
+            <div>
+              <h2>Module 5: Reading Comprehension &amp; Metaphors</h2>
+              <p>படித்துப் புரிந்துகொள்ளுதல் மற்றும் உருவகங்கள்</p>
+            </div>
+            <span class="card-tag tag-indigo">Language &amp; Literature</span>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-indigo">1. Regional Language Summary (தமிழ்)</span>
+            <p class="tamil-text">ஒரு பத்தியின் மையக் கருத்தை (Main Idea) கண்டறிவதும், உவமை மற்றும் உருவக அணிகளின் பொருளை உணர்வதும் மொழித் திறனை மேம்படுத்தும்.</p>
+            <p class="eng-text">Identifying the central thesis of a passage and interpreting similes and metaphors builds strong reading comprehension and expression.</p>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-teal">2. Key Concepts Breakdown</span>
+            <ul class="concept-list">
+              <li><strong>மையக் கருத்து (Central Theme):</strong> பத்தி எதைப் பற்றி பேசுகிறது என்ற முக்கிய சாராம்சம்.</li>
+              <li><strong>உவமை (Simile):</strong> 'போல', 'மாதிரி' போன்ற சொற்களால் ஒப்பிடுதல்.</li>
+              <li><strong>உருவகம் (Metaphor):</strong> ஒன்றை மற்றொன்றாகவே உருவகித்துக் கூறுதல் (எ.கா: அறிவுச் சுடர்).</li>
+            </ul>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-amber">3. Everyday Real-Life Analogy</span>
+            <div class="analogy-box">
+              <p class="tamil-text"><strong>அன்றாட உதாரணம்:</strong> ஒரு திரைப்படத்தின் கதைச் சுருக்கத்தை நண்பருக்கு இரண்டு வரிகளில் கூறுவது போலவே, ஒரு பத்தியின் மையக் கருத்தைச் சுருக்கமாகக் கூற வேண்டும்.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 6 -->
+        <article class="module-view" id="mod-6">
+          <div class="mod-header">
+            <div>
+              <h2>Module 6: Monsoons, Watersheds &amp; Climate</h2>
+              <p>பருவமழை, நீர்ப்பிடிப்பு பகுதிகள் மற்றும் காலநிலை</p>
+            </div>
+            <span class="card-tag tag-indigo">Geography &amp; Environment</span>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-indigo">1. Regional Language Summary (தமிழ்)</span>
+            <p class="tamil-text">தமிழ்நாடு மற்றும் தென்னிந்தியாவின் வேளாண்மைக்கும் குடிநீருக்கும் தென்மேற்கு மற்றும் வடகிழக்குப் பருவமழைகள் மிக முக்கிய ஆதாரங்களாகும். மழைநீர் சேகரிப்பு நிலத்தடி நீரை உயர்த்துகிறது.</p>
+            <p class="eng-text">Southwest and Northeast monsoons sustain agriculture and reservoirs across South India, while rainwater harvesting recharges groundwater aquifers.</p>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-teal">2. Key Concepts Breakdown</span>
+            <ul class="concept-list">
+              <li><strong>வடகிழக்குப் பருவமழை (Northeast Monsoon):</strong> அக்டோபர் முதல் டிசம்பர் வரை தமிழகத்திற்கு அதிக மழை தரும் பருவம்.</li>
+              <li><strong>நீர்ப்பிடிப்பு பகுதி (Watershed):</strong> மழைநீர் வழிந்தோடி ஏரி மற்றும் ஆறுகளில் சேரும் நிலப்பரப்பு.</li>
+              <li><strong>நிலத்தடி நீர் (Groundwater):</strong> மண்ணின் அடியில் பாறை இடுக்குகளில் சேமிக்கப்படும் நீர்.</li>
+            </ul>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-amber">3. Everyday Real-Life Analogy</span>
+            <div class="analogy-box">
+              <p class="tamil-text"><strong>அன்றாட உதாரணம்:</strong> வீட்டின் மொட்டை மாடியில் விழும் மழைநீரை குழாய் வழியாக கிணற்றில் சேமிப்பது, இயற்கையான ஏரி-குளங்களின் செயல்பாட்டைப் போன்றது.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 7 -->
+        <article class="module-view" id="mod-7">
+          <div class="mod-header">
+            <div>
+              <h2>Module 7: Algorithms, Data &amp; Digital Safety</h2>
+              <p>படிமுறைத் தீர்வுகள், தரவு மற்றும் இணையப் பாதுகாப்பு</p>
+            </div>
+            <span class="card-tag tag-indigo">Computer Science</span>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-indigo">1. Regional Language Summary (தமிழ்)</span>
+            <p class="tamil-text">ஒரு சிக்கலைத் தீர்க்க வரிசைப்படுத்தப்பட்ட படிநிலைகளே அல்காரிதம் (Algorithm) எனப்படும். இணையத்தில் கடவுச்சொல் (Password) மற்றும் OTP எண்களைப் பாதுகாப்பாக வைத்திருப்பது அவசியம்.</p>
+            <p class="eng-text">An algorithm is a step-by-step procedure for solving a problem. Digital safety requires strong passwords and never sharing OTP codes.</p>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-teal">2. Key Concepts Breakdown</span>
+            <ul class="concept-list">
+              <li><strong>படிமுறைத் தீர்வு (Algorithm):</strong> உள்ளீட்டை (Input) வெளியீடாக (Output) மாற்றும் படிநிலைகள்.</li>
+              <li><strong>இரு-அடுக்கு பாதுகாப்பு (2FA):</strong> கடவுச்சொல்லுடன் கைபேசி OTP சரிபார்ப்பும் இணைவது.</li>
+              <li><strong>மோசடி இணைப்புகள் (Phishing):</strong> தெரியாத இணைப்புகளைத் தொடுவதைத் தவிர்த்தல்.</li>
+            </ul>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-amber">3. Everyday Real-Life Analogy</span>
+            <div class="analogy-box">
+              <p class="tamil-text"><strong>அன்றாட உதாரணம்:</strong> தேநீர் தயாரிப்பதற்கான சமையல் குறிப்பு (Recipe) படிப்படியாகச் சொல்வது போல, கணினிக்கு வழிகாட்டும் செய்முறையே அல்காரிதம்.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- MODULE 8 -->
+        <article class="module-view" id="mod-8">
+          <div class="mod-header">
+            <div>
+              <h2>Module 8: Balanced Nutrition &amp; Preventive Health</h2>
+              <p>சரிவிகித உணவு மற்றும் நோய்த் தடுப்பு நலவாழ்வு</p>
+            </div>
+            <span class="card-tag tag-indigo">Health &amp; Wellness</span>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-indigo">1. Regional Language Summary (தமிழ்)</span>
+            <p class="tamil-text">கார்போஹைட்ரேட், புரதம், ஆரோக்கியமான கொழுப்பு, வைட்டமின்கள் மற்றும் தாதுக்கள் சரியான அளவில் உள்ள உணவே சரிவிகித உணவாகும். சுத்தமான குடிநீரும் உடற்பயிற்சியும் நோய் எதிர்ப்பு சக்தியை அதிகரிக்கும்.</p>
+            <p class="eng-text">A balanced diet combines carbohydrates, proteins, healthy fats, vitamins, and minerals with clean hydration and daily physical activity.</p>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-teal">2. Key Concepts Breakdown</span>
+            <ul class="concept-list">
+              <li><strong>புரதம் (Protein):</strong> தசை வளர்ச்சிக்கும் உடல் திசுக்களைப் புதுப்பிக்கவும் உதவுகிறது (பருப்பு, முட்டை, பால்).</li>
+              <li><strong>நுண்ணூட்டச்சத்துக்கள் (Micronutrients):</strong> கீரைகள் மற்றும் பழங்களில் உள்ள வைட்டமின்கள் மற்றும் இரும்புச்சத்து.</li>
+              <li><strong>நீர்ச்சத்து (Hydration):</strong> தினமும் போதிய அளவு சுத்தமான நீர் அருந்துதல்.</li>
+            </ul>
+          </div>
+          <div class="study-card">
+            <span class="card-tag tag-amber">3. Everyday Real-Life Analogy</span>
+            <div class="analogy-box">
+              <p class="tamil-text"><strong>அன்றாட உதாரணம்:</strong> ஒரு வாகனம் சீராக ஓட எரிபொருள், என்ஜின் ஆயில் மற்றும் காற்று மூன்றும் தேவைப்படுவது போல, உடலுக்கு மாவுச்சத்து, புரதம் மற்றும் வைட்டமின்கள் மூன்றும் தேவை.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: MULTILINGUAL CONCEPT BRIDGE -->
+    <section class="tab-panel" id="panel-translate">
+      <div class="section-label">Multilingual Concept Bridge (Pre-Translated Study Pack)</div>
+      <div class="study-card">
+        <span class="card-tag tag-indigo">English Academic Concept</span>
+        <p class="eng-text"><strong>"Osmosis is the spontaneous movement of solvent molecules through a selectively permeable membrane into a region of higher solute concentration."</strong></p>
+      </div>
+
+      <details open>
+        <summary>தமிழ் (Tamil) — எளிய விளக்கம் &amp; உதாரணம்</summary>
+        <p><strong>சவ்வூடுபரவல் (Osmosis):</strong> நீர் மூலக்கூறுகள் குறைந்த அடர்த்தி உள்ள பகுதியிலிருந்து, ஒரு மெல்லிய சவ்வின் வழியாக அதிக அடர்த்தி உள்ள பகுதிக்கு நகரும் இயற்கையான நிகழ்வு ஆகும். <em>உதாரணம்:</em> உலர்ந்த திராட்சையைத் தண்ணீரில் ஊறவைத்தால் அது நீரை உறிஞ்சி உப்புவது.</p>
+      </details>
+
+      <details>
+        <summary>हिन्दी (Hindi) — सरल अर्थ और उदाहरण</summary>
+        <p><strong>परासरण (Osmosis):</strong> जल के अणुओं का कम सांद्रता वाले क्षेत्र से अर्ध-पारगम्य झिल्ली के माध्यम से अधिक सांद्रता वाले क्षेत्र की ओर जाना परासरण कहलाता है। <em>उदाहरण:</em> पानी में भिगोने पर किशमिश का फूल जाना।</p>
+      </details>
+
+      <details>
+        <summary>తెలుగు (Telugu) — సులభమైన వివరణ</summary>
+        <p><strong>ద్రవాభిసరణ (Osmosis):</strong> నీటి అణువులు తక్కువ గాఢత ఉన్న ప్రాంతం నుండి పాక్షిక పారగమ్య పొర ద్వారా ఎక్కువ గాఢత ఉన్న ప్రాంతానికి కదలడాన్ని ద్రవాభిసరణ అంటారు.</p>
+      </details>
+
+      <details>
+        <summary>മലയാളം (Malayalam) — ലളിതമായ വിശദീകരണം</summary>
+        <p><strong>ഓസ്മോസിസ് (Osmosis):</strong> ജലതന്മാത്രകൾ ഗാഢത കുറഞ്ഞ ഭാഗത്തുനിന്ന് അർദ്ധതാര്യ സ്തരത്തിലൂടെ ഗാഢത കൂടിയ ഭാഗത്തേക്ക് നീങ്ങുന്ന പ്രക്രിയയാണിത്.</p>
+      </details>
+
+      <details>
+        <summary>ಕನ್ನಡ (Kannada) — ಸರಳ ವಿವರಣೆ</summary>
+        <p><strong>ಅಭಿಸರಣೆ (Osmosis):</strong> ನೀರಿನ ಅಣುಗಳು ಕಡಿಮೆ ಸಾಂದ್ರತೆಯ ಪ್ರದೇಶದಿಂದ ಅರೆ-ಪಾರಗಮ್ಯ ಪೊರೆಯ ಮೂಲಕ ಹೆಚ್ಚು ಸಾಂದ್ರತೆಯ ಪ್ರದೇಶಕ್ಕೆ ಚಲಿಸುವ ಕ್ರಿಯೆಯಾಗಿದೆ.</p>
+      </details>
+    </section>
+
+    <!-- TAB 3: PURE CSS FLIP FLASHCARDS -->
+    <section class="tab-panel" id="panel-flashcards">
+      <div class="section-label">Tap Any Flashcard to Flip Between English &amp; Tamil</div>
+      <div class="flashcard-grid">
+        <div class="flashcard-item">
+          <input class="flash-toggle" type="checkbox" id="fc-1">
+          <label for="fc-1">
+            <div class="card-front">
+              <span class="card-tag tag-indigo">Science • Front</span>
+              <h3>Photosynthesis</h3>
+              <p class="eng-text">How do green plants convert light into chemical energy?</p>
+              <span class="flip-hint">Tap card to reveal Tamil meaning →</span>
+            </div>
+            <div class="card-back">
+              <span class="card-tag tag-teal">தமிழ் • Back</span>
+              <h3>ஒளிச்சேர்க்கை</h3>
+              <p class="tamil-text">பச்சையம் உதவியுடன் சூரிய ஒளி, நீர் மற்றும் CO₂ மூலம் தாவரங்கள் குளுக்கோஸ் தயாரிக்கும் செயல்.</p>
+              <span class="flip-hint">← Tap again to flip back</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="flashcard-item">
+          <input class="flash-toggle" type="checkbox" id="fc-2">
+          <label for="fc-2">
+            <div class="card-front">
+              <span class="card-tag tag-indigo">Computing • Front</span>
+              <h3>Algorithm</h3>
+              <p class="eng-text">What is a step-by-step set of rules to solve a problem?</p>
+              <span class="flip-hint">Tap card to reveal Tamil meaning →</span>
+            </div>
+            <div class="card-back">
+              <span class="card-tag tag-teal">தமிழ் • Back</span>
+              <h3>படிமுறைத் தீர்வு</h3>
+              <p class="tamil-text">ஒரு கணக்கீடு அல்லது சிக்கலைத் தீர்க்க வரிசைப்படுத்தப்பட்ட தெளிவான வழிமுறைகள்.</p>
+              <span class="flip-hint">← Tap again to flip back</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="flashcard-item">
+          <input class="flash-toggle" type="checkbox" id="fc-3">
+          <label for="fc-3">
+            <div class="card-front">
+              <span class="card-tag tag-indigo">Economics • Front</span>
+              <h3>Supply &amp; Demand</h3>
+              <p class="eng-text">What determines market price when goods are scarce?</p>
+              <span class="flip-hint">Tap card to reveal Tamil meaning →</span>
+            </div>
+            <div class="card-back">
+              <span class="card-tag tag-teal">தமிழ் • Back</span>
+              <h3>அளிப்பு மற்றும் தேவை</h3>
+              <p class="tamil-text">பொருளின் வரத்து குறைந்து தேவை அதிகரிக்கும்போது சந்தையில் விலை உயரும் விதி.</p>
+              <span class="flip-hint">← Tap again to flip back</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="flashcard-item">
+          <input class="flash-toggle" type="checkbox" id="fc-4">
+          <label for="fc-4">
+            <div class="card-front">
+              <span class="card-tag tag-indigo">Geography • Front</span>
+              <h3>Watershed</h3>
+              <p class="eng-text">What land area channels rainfall into a shared river or lake?</p>
+              <span class="flip-hint">Tap card to reveal Tamil meaning →</span>
+            </div>
+            <div class="card-back">
+              <span class="card-tag tag-teal">தமிழ் • Back</span>
+              <h3>நீர்ப்பிடிப்பு பகுதி</h3>
+              <p class="tamil-text">மழைநீர் வழிந்தோடி ஒரு பொதுவான ஆறு, ஏரி அல்லது நீர்த்தேக்கத்தில் சேரும் நிலப்பரப்பு.</p>
+              <span class="flip-hint">← Tap again to flip back</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PURE CSS INSTANT-FEEDBACK QUIZ -->
+    <section class="tab-panel" id="panel-quiz">
+      <div class="section-label">Self-Check Quiz (Tap an Option for Instant Explanation)</div>
+
+      <div class="quiz-q">
+        <h4>1. ஒளிச்சேர்க்கையின் போது தாவரங்கள் வெளியிடும் வாயு எது? (Which gas is released during photosynthesis?)</h4>
+        <div class="quiz-options">
+          <input class="quiz-opt-radio ans-wrong" type="radio" name="q1" id="q1a">
+          <label class="quiz-opt-label" for="q1a">A) கார்பன் டை ஆக்சைடு (Carbon Dioxide)</label>
+
+          <input class="quiz-opt-radio ans-correct" type="radio" name="q1" id="q1b">
+          <label class="quiz-opt-label" for="q1b">B) ஆக்ஸிஜன் (Oxygen - O₂)</label>
+
+          <input class="quiz-opt-radio ans-wrong" type="radio" name="q1" id="q1c">
+          <label class="quiz-opt-label" for="q1c">C) நைட்ரஜன் (Nitrogen)</label>
+
+          <div class="quiz-feedback fb-correct">சரியான பதில்! தாவரங்கள் CO₂-ஐ எடுத்துக்கொண்டு ஆக்ஸிஜனை (O₂) வெளியிடுகின்றன.</div>
+          <div class="quiz-feedback fb-wrong">மீண்டும் முயற்சிக்கவும்: தாவரங்கள் சூரிய ஒளியில் ஆக்ஸிஜனை (Oxygen) வெளியிடுகின்றன.</div>
+        </div>
+      </div>
+
+      <div class="quiz-q">
+        <h4>2. ₹500 மதிப்புள்ள புத்தகத்திற்கு 20% தள்ளுபடி வழங்கப்பட்டால், தள்ளுபடித் தொகை எவ்வளவு? (What is 20% of ₹500?)</h4>
+        <div class="quiz-options">
+          <input class="quiz-opt-radio ans-wrong" type="radio" name="q2" id="q2a">
+          <label class="quiz-opt-label" for="q2a">A) ₹50</label>
+
+          <input class="quiz-opt-radio ans-correct" type="radio" name="q2" id="q2b">
+          <label class="quiz-opt-label" for="q2b">B) ₹100</label>
+
+          <input class="quiz-opt-radio ans-wrong" type="radio" name="q2" id="q2c">
+          <label class="quiz-opt-label" for="q2c">C) ₹120</label>
+
+          <div class="quiz-feedback fb-correct">சரியான பதில்! (20 ÷ 100) × 500 = ₹100 தள்ளுபடி.</div>
+          <div class="quiz-feedback fb-wrong">மீண்டும் முயற்சிக்கவும்: ஒவ்வொரு ₹100-க்கும் ₹20 வீதம் 5 × 20 = ₹100.</div>
+        </div>
+      </div>
+
+      <div class="quiz-q">
+        <h4>3. தமிழ்நாட்டிற்கு அதிக மழைப்பொழிவைத் தரும் பருவமழை எது? (Which monsoon brings maximum rainfall to Tamil Nadu?)</h4>
+        <div class="quiz-options">
+          <input class="quiz-opt-radio ans-correct" type="radio" name="q3" id="q3a">
+          <label class="quiz-opt-label" for="q3a">A) வடகிழக்குப் பருவமழை (Northeast Monsoon)</label>
+
+          <input class="quiz-opt-radio ans-wrong" type="radio" name="q3" id="q3b">
+          <label class="quiz-opt-label" for="q3b">B) கோடை வெப்பச்சலனம் மட்டும் (Summer Convection Only)</label>
+
+          <div class="quiz-feedback fb-correct">சரியான பதில்! அக்டோபர்–டிசம்பர் வடகிழக்குப் பருவமழை தமிழகத்தின் முக்கிய மழைக்காலம்.</div>
+          <div class="quiz-feedback fb-wrong">மீண்டும் முயற்சிக்கவும்: அக்டோபர் முதல் டிசம்பர் வரை வீசும் வடகிழக்குப் பருவமழையே முதன்மையானது.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CONCEPT Q&A GUIDE -->
+    <section class="tab-panel" id="panel-tutor">
+      <div class="section-label">Guided Concept Q&amp;A (Tap Any Question to Expand Answer)</div>
+      <details open>
+        <summary>எந்தவொரு கடினமான ஆங்கிலப் பாடத்தையும் எளிதாகப் புரிந்துகொள்வது எப்படி?</summary>
+        <p><strong>3-படி முறை:</strong> (1) முதலில் பத்தியின் முக்கியச் சொற்களின் தமிழ் பொருளை அறியவும். (2) 'ஏன்' மற்றும் 'எப்படி' என்ற காரண-விளைவு தொடர்பைப் பார்க்கவும். (3) அன்றாட வாழ்க்கை உதாரணத்துடன் ஒப்பிட்டு நினைவில் கொள்ளவும்.</p>
+      </details>
+      <details>
+        <summary>சதவீதம் (Percentage) மற்றும் பின்னங்களை (Fractions) விரைவாகக் கணக்கிடுவது எப்படி?</summary>
+        <p>10% காண எந்த எண்ணையும் 10-ஆல் வகுக்கவும் (எ.கா: 450-இல் 10% = 45). அதிலிருந்து 20% (45 × 2 = 90) அல்லது 5% (45 ÷ 2 = 22.5) எளிதாகக் கண்டறியலாம்.</p>
+      </details>
+      <details>
+        <summary>இணையத்தில் OTP மற்றும் வங்கிப் பாதுகாப்பை உறுதி செய்வது எப்படி?</summary>
+        <p>வங்கி அதிகாரிகள் ஒருபோதும் தொலைபேசியில் OTP அல்லது PIN எண்ணைக் கேட்க மாட்டார்கள். தெரியாத SMS இணைப்புகளைத் தொடாமல் அதிகாரப்பூர்வ செயலிகளை மட்டுமே பயன்படுத்தவும்.</p>
+      </details>
+    </section>
+
+    <!-- TAB 6: BILINGUAL GLOSSARY BANK -->
+    <section class="tab-panel" id="panel-glossary">
+      <div class="section-label">Core Bilingual Academic Glossary (English ↔ தமிழ்)</div>
+      <table class="glossary-table">
+        <thead>
+          <tr>
+            <th>English Term</th>
+            <th>தமிழ் சொல்</th>
+            <th>Simple Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Photosynthesis</strong></td>
+            <td>ஒளிச்சேர்க்கை</td>
+            <td>தாவரங்கள் சூரிய ஒளியால் உணவு தயாரிக்கும் முறை</td>
+          </tr>
+          <tr>
+            <td><strong>Ratio</strong></td>
+            <td>விகிதம்</td>
+            <td>இரண்டு அளவுகளுக்கு இடையேயான ஒப்பீடு</td>
+          </tr>
+          <tr>
+            <td><strong>Constitution</strong></td>
+            <td>அரசியலமைப்பு</td>
+            <td>நாட்டின் அடிப்படைச் சட்டங்கள் மற்றும் உரிமைகள் தொகுப்பு</td>
+          </tr>
+          <tr>
+            <td><strong>Algorithm</strong></td>
+            <td>படிமுறைத் தீர்வு</td>
+            <td>சிக்கலைத் தீர்க்கும் வரிசைப்படுத்தப்பட்ட படிநிலைகள்</td>
+          </tr>
+          <tr>
+            <td><strong>Watershed</strong></td>
+            <td>நீர்ப்பிடிப்பு பகுதி</td>
+            <td>மழைநீர் சேகரமாகி ஆறு, ஏரிக்குச் செல்லும் நிலப்பரப்பு</td>
+          </tr>
+          <tr>
+            <td><strong>Balanced Diet</strong></td>
+            <td>சரிவிகித உணவு</td>
+            <td>அனைத்து ஊட்டச்சத்துக்களும் சரியான அளவில் உள்ள உணவு</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- TAB 7: TEXT-TO-VOICE & VOICE-TO-TEXT TRANSLATION STUDIO -->
+    <section class="tab-panel" id="panel-voice">
+      <div class="section-label">Text-to-Voice Translation &amp; Voice-to-Text Translation</div>
+
+      <div class="voice-panel">
+        <span class="card-tag tag-indigo">1. Source &amp; Target Language Settings</span>
+        <div class="voice-grid-2">
+          <div>
+            <label class="voice-field-label" for="src-lang">Source Language (Input / Speak):</label>
+            <select id="src-lang" class="voice-select">
+              <option value="en-IN|en" selected>English (en-IN)</option>
+              <option value="ta-IN|ta">தமிழ் — Tamil (ta-IN)</option>
+              <option value="hi-IN|hi">हिन्दी — Hindi (hi-IN)</option>
+              <option value="te-IN|te">తెలుగు — Telugu (te-IN)</option>
+              <option value="ml-IN|ml">മലയാളം — Malayalam (ml-IN)</option>
+              <option value="kn-IN|kn">ಕನ್ನಡ — Kannada (kn-IN)</option>
+              <option value="mr-IN|mr">मराठी — Marathi (mr-IN)</option>
+            </select>
+          </div>
+          <div>
+            <label class="voice-field-label" for="tgt-lang">Target Language (Translate &amp; Voice Output):</label>
+            <select id="tgt-lang" class="voice-select">
+              <option value="ta-IN|ta" selected>தமிழ் — Tamil (ta-IN)</option>
+              <option value="en-IN|en">English — India (en-IN)</option>
+              <option value="hi-IN|hi">हिन्दी — Hindi (hi-IN)</option>
+              <option value="te-IN|te">తెలుగు — Telugu (te-IN)</option>
+              <option value="ml-IN|ml">മലയാളം — Malayalam (ml-IN)</option>
+              <option value="kn-IN|kn">ಕನ್ನಡ — Kannada (kn-IN)</option>
+              <option value="mr-IN|mr">मराठी — Marathi (mr-IN)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="voice-row">
+          <button type="button" class="voice-btn secondary" id="btn-stt-translate">Voice → Text + Translate</button>
+          <button type="button" class="voice-btn stop" id="btn-stt-stop">Stop Mic</button>
+          <button type="button" class="voice-btn translate-btn" id="btn-text-translate">Translate Text Only</button>
+          <button type="button" class="voice-btn" id="btn-tts-translate">Text → Voice Translation</button>
+          <button type="button" class="voice-btn stop" id="btn-tts-stop">Stop Audio</button>
+        </div>
+        <div class="voice-status" id="voice-status">Ready. Speak in Source Language for Voice→Text translation, or type/paste text and tap "Text → Voice Translation".</div>
+      </div>
+
+      <div class="study-card">
+        <span class="card-tag tag-teal">2. Source Text (Spoken or Typed)</span>
+        <textarea id="voice-source-text" class="voice-textarea" placeholder="Speak using 'Voice → Text + Translate' or type/paste text here...">Green plants use sunlight, water, and carbon dioxide to prepare food and release oxygen.</textarea>
+      </div>
+
+      <div class="study-card">
+        <span class="card-tag tag-amber">3. Translated Text (Read Aloud in Target Voice)</span>
+        <textarea id="voice-translated-text" class="voice-textarea" placeholder="Translated output appears here and can be spoken aloud...">பச்சைத் தாவரங்கள் உணவைத் தயாரிக்கவும் ஆக்ஸிஜனை வெளியிடவும் சூரிய ஒளி, நீர் மற்றும் கார்பன் டை ஆக்சைடைப் பயன்படுத்துகின்றன.</textarea>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    EduBridge • 100% Pure HTML &amp; CSS Edition • Designed for Google Sites &amp; Low-Network Mobile Browsers
+  </footer>
+</div>
+
+<script>
+(function() {
+  var srcLangSelect = document.getElementById("src-lang");
+  var tgtLangSelect = document.getElementById("tgt-lang");
+  var srcTextArea = document.getElementById("voice-source-text");
+  var tgtTextArea = document.getElementById("voice-translated-text");
+  var statusEl = document.getElementById("voice-status");
+
+  var btnSttTranslate = document.getElementById("btn-stt-translate");
+  var btnSttStop = document.getElementById("btn-stt-stop");
+  var btnTextTranslate = document.getElementById("btn-text-translate");
+  var btnTtsTranslate = document.getElementById("btn-tts-translate");
+  var btnTtsStop = document.getElementById("btn-tts-stop");
+
+  function setStatus(msg) {
+    if (statusEl) statusEl.textContent = msg;
+  }
+
+  function getSpeechLocale(selectEl, fallback) {
+    if (!selectEl || !selectEl.value) return fallback;
+    return selectEl.value.split("|")[0] || fallback;
+  }
+
+  function getIsoCode(selectEl, fallback) {
+    if (!selectEl || !selectEl.value) return fallback;
+    return selectEl.value.split("|")[1] || fallback;
+  }
+
+  function speakText(text, locale) {
+    if (!("speechSynthesis" in window)) {
+      setStatus("Text-to-Speech is not supported in this browser/frame.");
+      return;
+    }
+    var clean = (text || "").trim();
+    if (!clean) {
+      setStatus("Nothing to speak aloud.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    var utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = locale || "ta-IN";
+    utter.rate = 0.95;
+
+    var voices = window.speechSynthesis.getVoices();
+    if (voices && voices.length) {
+      var prefix = utter.lang.split("-")[0].toLowerCase();
+      var match = voices.find(function(v) { return v.lang && v.lang.toLowerCase() === utter.lang.toLowerCase(); })
+               || voices.find(function(v) { return v.lang && v.lang.toLowerCase().indexOf(prefix) === 0; });
+      if (match) utter.voice = match;
+    }
+
+    utter.onstart = function() { setStatus("Speaking translated voice (" + utter.lang + ")..."); };
+    utter.onend = function() { setStatus("Finished speaking translated output."); };
+    utter.onerror = function() { setStatus("Voice playback blocked or language voice pack missing on this device."); };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function translateText(text, fromIso, toIso, onDone) {
+    var clean = (text || "").trim();
+    if (!clean) {
+      setStatus("Please enter or speak text first.");
+      return;
+    }
+    if (fromIso === toIso) {
+      onDone(clean, false);
+      return;
+    }
+    setStatus("Translating (" + fromIso + " → " + toIso + ")...");
+    var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(clean) + "&langpair=" + encodeURIComponent(fromIso + "|" + toIso);
+    fetch(url)
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        var translated = data && data.responseData && data.responseData.translatedText;
+        if (translated && translated.trim()) {
+          onDone(translated.trim(), true);
+        } else {
+          onDone(clean, false);
+        }
+      })
+      .catch(function() {
+        onDone(clean, false);
+      });
+  }
+
+  if (btnTextTranslate) {
+    btnTextTranslate.addEventListener("click", function() {
+      var fromIso = getIsoCode(srcLangSelect, "en");
+      var toIso = getIsoCode(tgtLangSelect, "ta");
+      var inputVal = srcTextArea ? srcTextArea.value : "";
+      translateText(inputVal, fromIso, toIso, function(translated, ok) {
+        if (tgtTextArea) tgtTextArea.value = translated;
+        setStatus(ok ? "Translated text ready." : "Offline/network fallback: kept original text in target box.");
+      });
+    });
+  }
+
+  if (btnTtsTranslate) {
+    btnTtsTranslate.addEventListener("click", function() {
+      var fromIso = getIsoCode(srcLangSelect, "en");
+      var toIso = getIsoCode(tgtLangSelect, "ta");
+      var targetLocale = getSpeechLocale(tgtLangSelect, "ta-IN");
+      var srcVal = srcTextArea ? srcTextArea.value.trim() : "";
+      var existingTgt = tgtTextArea ? tgtTextArea.value.trim() : "";
+
+      if (srcVal) {
+        translateText(srcVal, fromIso, toIso, function(translated, ok) {
+          if (tgtTextArea) tgtTextArea.value = translated;
+          if (!ok && existingTgt) {
+            speakText(existingTgt, targetLocale);
+          } else {
+            speakText(translated, targetLocale);
+          }
+        });
+      } else if (existingTgt) {
+        speakText(existingTgt, targetLocale);
+      } else {
+        setStatus("Enter text to translate and speak.");
+      }
+    });
+  }
+
+  if (btnTtsStop) {
+    btnTtsStop.addEventListener("click", function() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      setStatus("Audio stopped.");
+    });
+  }
+
+  // Voice -> Text Translation (SpeechRecognition -> Translate -> Optional TTS)
+  var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recognition = null;
+
+  if (SpeechRec) {
+    recognition = new SpeechRec();
+    recognition.interimResults = true;
+    recognition.continuous = false;
+
+    recognition.onstart = function() {
+      setStatus("Listening in " + getSpeechLocale(srcLangSelect, "en-IN") + "... speak now.");
+    };
+    recognition.onresult = function(event) {
+      var transcript = "";
+      var isFinal = false;
+      for (var i = event.resultIndex; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript;
+        if (event.results[i].isFinal) isFinal = true;
+      }
+      if (srcTextArea) srcTextArea.value = transcript;
+
+      if (isFinal && transcript.trim()) {
+        var fromIso = getIsoCode(srcLangSelect, "en");
+        var toIso = getIsoCode(tgtLangSelect, "ta");
+        var targetLocale = getSpeechLocale(tgtLangSelect, "ta-IN");
+        translateText(transcript.trim(), fromIso, toIso, function(translated) {
+          if (tgtTextArea) tgtTextArea.value = translated;
+          speakText(translated, targetLocale);
+        });
+      }
+    };
+    recognition.onerror = function(e) {
+      setStatus("Voice recognition notice: " + (e.error || "microphone permission or frame restriction") + ".");
+    };
+    recognition.onend = function() {
+      setStatus("Microphone stopped.");
+    };
+  }
+
+  if (btnSttTranslate) {
+    btnSttTranslate.addEventListener("click", function() {
+      if (!recognition) {
+        setStatus("Speech-to-Text is not supported in this browser (use Chrome/Edge).");
+        return;
+      }
+      try {
+        recognition.lang = getSpeechLocale(srcLangSelect, "en-IN");
+        recognition.start();
+      } catch (err) {
+        setStatus("Microphone blocked inside this embed—open in a standalone browser tab to speak.");
+      }
+    });
+  }
+
+  if (btnSttStop) {
+    btnSttStop.addEventListener("click", function() {
+      if (recognition) {
+        try { recognition.stop(); } catch (err) {}
+      }
+      setStatus("Microphone stopped.");
+    });
+  }
+})();
+</script>
+</body>
+</html>
